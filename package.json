@@ -1,0 +1,38 @@
+{
+  "name": "community-impact-tracker",
+  "version": "1.0.0",
+  "description": "AI-powered community impact tracking dashboard for social change initiatives",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx live-server --port=3000",
+    "build": "echo 'No build process needed - pure HTML/CSS/JS'",
+    "deploy": "echo 'Ready for deployment to any static hosting service'"
+  },
+  "keywords": [
+    "social-change",
+    "community",
+    "impact-tracking",
+    "ai",
+    "dashboard",
+    "hackathon",
+    "nonprofit",
+    "volunteer",
+    "data-visualization"
+  ],
+  "author": "Hackathon Team",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/community-impact-tracker.git"
+  },
+  "homepage": "https://your-username.github.io/community-impact-tracker"
+}
