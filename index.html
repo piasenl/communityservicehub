@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Impact Tracker - Social Change Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <h1>Community Impact Tracker</h1>
+            </div>
+            <div class="ai-badge">
+                <i class="fas fa-robot"></i>
+                <span>AI-Powered</span>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-section="dashboard">
+                <i class="fas fa-chart-line"></i>
+                Dashboard
+            </button>
+            <button class="nav-btn" data-section="initiatives">
+                <i class="fas fa-lightbulb"></i>
+                Initiatives
+            </button>
+            <button class="nav-btn" data-section="ai-insights">
+                <i class="fas fa-brain"></i>
+                AI Insights
+            </button>
+            <button class="nav-btn" data-section="community">
+                <i class="fas fa-users"></i>
+                Community
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>1,247</h3>
+                            <p>Lives Impacted</p>
+                            <span class="trend positive">+12% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>23</h3>
+                            <p>Active Projects</p>
+                            <span class="trend positive">+3 new this week</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>$45,230</h3>
+                            <p>Funds Raised</p>
+                            <span class="trend positive">+8% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>156</h3>
+                            <p>Volunteers</p>
+                            <span class="trend positive">+15 new this month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Impact Over Time</h3>
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Project Categories</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Food Drive Initiative</strong> completed successfully</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>New volunteer</strong> Sarah Johnson joined</p>
+                                <span class="activity-time">4 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-donation"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>$2,500 donation</strong> received for Education Fund</p>
+                                <span class="activity-time">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Initiatives Section -->
+            <section id="initiatives" class="content-section">
+                <div class="section-header">
+                    <h2>Community Initiatives</h2>
+                    <button class="btn btn-primary" id="addInitiativeBtn">
+                        <i class="fas fa-plus"></i>
+                        Add New Initiative
+                    </button>
+                </div>
+
+                <div class="initiatives-grid">
+                    <div class="initiative-card">
+                        <div class="initiative-header">
+                            <h3>Community Garden Project</h3>
+                            <span class="status active">Active</span>
+                        </div>
+                        <p>Creating sustainable food sources for low-income families</p>
+                        <div class="initiative-stats">
+                            <div class="stat">
+                                <span class="value">85%</span>
+                                <span class="label">Complete</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value">$3,200</span>
+                                <span class="label">Raised</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value">45</span>
+                                <span class="label">Volunteers</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="initiative-card">
+                        <div class="initiative-header">
+                            <h3>Digital Literacy Program</h3>
+                            <span class="status planning">Planning</span>
+                        </div>
+                        <p>Teaching essential computer skills to seniors and underserved communities</p>
+                        <div class="initiative-stats">
+                            <div class="stat">
+                                <span class="value">25%</span>
+                                <span class="label">Complete</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value">$1,800</span>
+                                <span class="label">Raised</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value">12</span>
+                                <span class="label">Volunteers</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 25%"></div>
+                        </div>
+                    </div>
+
+                    <div class="initiative-card">
+                        <div class="initiative-header">
+                            <h3>Mental Health Support Group</h3>
+                            <span class="status completed">Completed</span>
+                        </div>
+                        <p>Weekly support meetings for community members facing mental health challenges</p>
+                        <div class="initiative-stats">
+                            <div class="stat">
+                                <span class="value">100%</span>
+                                <span class="label">Complete</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value">$5,000</span>
+                                <span class="label">Raised</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value">28</span>
+                                <span class="label">Volunteers</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Insights Section -->
+            <section id="ai-insights" class="content-section">
+                <div class="section-header">
+                    <h2>AI-Powered Insights</h2>
+                    <div class="ai-level">
+                        <span>AI Integration Level:</span>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-cards">
+                    <div class="ai-card">
+                        <div class="ai-header">
+                            <i class="fas fa-crystal-ball"></i>
+                            <h3>Impact Prediction</h3>
+                        </div>
+                        <div class="ai-content">
+                            <p>Based on current trends, your community garden project is predicted to impact <strong>127 additional families</strong> by next quarter.</p>
+                            <div class="confidence">
+                                <span>Confidence: 87%</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 87%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ai-card">
+                        <div class="ai-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Smart Recommendations</h3>
+                        </div>
+                        <div class="ai-content">
+                            <ul>
+                                <li>Consider partnering with local schools for the digital literacy program</li>
+                                <li>Increase social media presence to boost volunteer recruitment by 23%</li>
+                                <li>Focus on evening hours for mental health support group meetings</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="ai-card">
+                        <div class="ai-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Sentiment Analysis</h3>
+                        </div>
+                        <div class="ai-content">
+                            <div class="sentiment-metrics">
+                                <div class="sentiment-item positive">
+                                    <span class="sentiment-label">Positive</span>
+                                    <span class="sentiment-value">78%</span>
+                                </div>
+                                <div class="sentiment-item neutral">
+                                    <span class="sentiment-label">Neutral</span>
+                                    <span class="sentiment-value">18%</span>
+                                </div>
+                                <div class="sentiment-item negative">
+                                    <span class="sentiment-label">Negative</span>
+                                    <span class="sentiment-value">4%</span>
+                                </div>
+                            </div>
+                            <p>Community feedback shows strong positive sentiment towards current initiatives.</p>
+                        </div>
+                    </div>
+
+                    <div class="ai-card">
+                        <div class="ai-header">
+                            <i class="fas fa-target"></i>
+                            <h3>Resource Optimization</h3>
+                        </div>
+                        <div class="ai-content">
+                            <p>AI suggests reallocating 15% of digital literacy budget to marketing, which could increase participation by 40%.</p>
+                            <div class="optimization-chart">
+                                <div class="opt-item">
+                                    <span>Current Allocation</span>
+                                    <div class="opt-bar">
+                                        <div class="opt-fill" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                                <div class="opt-item">
+                                    <span>AI Recommendation</span>
+                                    <div class="opt-bar">
+                                        <div class="opt-fill" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Community Section -->
+            <section id="community" class="content-section">
+                <div class="section-header">
+                    <h2>Community Engagement</h2>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-plus"></i>
+                        Invite Members
+                    </button>
+                </div>
+
+                <div class="community-stats">
+                    <div class="community-card">
+                        <h3>Top Contributors</h3>
+                        <div class="contributor-list">
+                            <div class="contributor">
+                                <div class="contributor-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="contributor-info">
+                                    <h4>Maria Rodriguez</h4>
+                                    <p>45 hours volunteered</p>
+                                </div>
+                                <div class="contributor-badge">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                            </div>
+                            <div class="contributor">
+                                <div class="contributor-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="contributor-info">
+                                    <h4>James Wilson</h4>
+                                    <p>38 hours volunteered</p>
+                                </div>
+                                <div class="contributor-badge">
+                                    <i class="fas fa-medal"></i>
+                                </div>
+                            </div>
+                            <div class="contributor">
+                                <div class="contributor-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="contributor-info">
+                                    <h4>Sarah Chen</h4>
+                                    <p>32 hours volunteered</p>
+                                </div>
+                                <div class="contributor-badge">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="community-card">
+                        <h3>Recent Discussions</h3>
+                        <div class="discussion-list">
+                            <div class="discussion-item">
+                                <div class="discussion-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="discussion-content">
+                                    <h4>How can we improve our outreach?</h4>
+                                    <p>Posted by Alex Thompson • 2 hours ago</p>
+                                    <div class="discussion-stats">
+                                        <span><i class="fas fa-comment"></i> 12 replies</span>
+                                        <span><i class="fas fa-heart"></i> 8 likes</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="discussion-item">
+                                <div class="discussion-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="discussion-content">
+                                    <h4>Success story: Garden project impact</h4>
+                                    <p>Posted by Maria Rodriguez • 5 hours ago</p>
+                                    <div class="discussion-stats">
+                                        <span><i class="fas fa-comment"></i> 5 replies</span>
+                                        <span><i class="fas fa-heart"></i> 15 likes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for adding initiatives -->
+    <div id="initiativeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Initiative</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="initiativeForm">
+                    <div class="form-group">
+                        <label for="initiativeName">Initiative Name</label>
+                        <input type="text" id="initiativeName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="initiativeDescription">Description</label>
+                        <textarea id="initiativeDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="initiativeCategory">Category</label>
+                        <select id="initiativeCategory" required>
+                            <option value="education">Education</option>
+                            <option value="health">Health</option>
+                            <option value="environment">Environment</option>
+                            <option value="social">Social Services</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="initiativeGoal">Funding Goal</label>
+                        <input type="number" id="initiativeGoal" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveBtn">Save Initiative</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
